@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatinho | Conversas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <header class="brand"><div class="brand-icon">C</div><div><h1>chatinho</h1><small>seu espaço de conversa</small></div></header>
+      <label class="search"><span>⌕</span><input id="search" placeholder="Pesquisar conversas e pessoas"></label>
+      <div class="sidebar-actions">
+        <button id="newPrivate" type="button">＋ Nova conversa</button>
+        <button id="newGroup" type="button">＋ Criar grupo</button>
+      </div>
+      <section class="side-section"><h2>CONVERSAS</h2><div id="conversationList" class="conversation-list">
+        <button class="conversation-item selected" data-id="geral"><span class="avatar group-avatar">G</span><span class="item-copy"><strong>Geral</strong><small>Conversa de toda a equipe</small></span></button>
+      </div></section>
+      <section class="side-section people-section"><h2>PESSOAS ONLINE <span id="onlineCount">0</span></h2><div id="peopleList" class="people-list"><p class="muted">Aguardando pessoas...</p></div></section>
+      <footer class="profile"><div class="avatar my-avatar" id="myAvatar">?</div><div><strong id="myName">Seu perfil</strong><small>Minha conta</small></div><span class="profile-status"></span></footer>
+    </aside>
+
+    <section class="chat-area">
+      <header class="chat-header"><div class="avatar group-avatar" id="chatAvatar">G</div><div class="chat-heading"><strong id="chatTitle">Geral</strong><small id="chatSubtitle">Conversa de toda a equipe</small></div><span class="header-online" id="headerOnline">● Conectando...</span></header>
+      <div class="messages" id="messages"><div class="welcome"><div class="welcome-mark">C</div><strong>Bem-vindo ao Chatinho!</strong><p>Converse com sua equipe, envie fotos ou crie grupos.</p></div></div>
+      <div class="error-line" id="connectionError"></div>
+      <form class="composer" id="messageForm">
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <button class="attach-button" id="photoButton" type="button" title="Enviar foto" aria-label="Enviar foto">＋</button>
+        <input id="messageInput" type="text" maxlength="1000" placeholder="Digite uma mensagem..." autocomplete="off" disabled>
+        <button class="send-button" id="sendButton" type="submit" disabled>➤</button>
+      </form>
+      <div class="composer-hint">Enter para enviar · ＋ para anexar uma foto</div>
+    </section>
+  </main>
+
+  <div class="overlay" id="loginModal"><form class="modal-card" id="loginForm"><div class="modal-brand">C</div><h2>Entre no Chatinho</h2><p>Escolha como você quer aparecer para sua equipe.</p><label for="nameInput">Seu nome</label><input id="nameInput" maxlength="30" placeholder="Ex.: Maria Silva" required><small id="loginError" class="form-error"></small><button type="submit">Entrar no Chatinho</button></form></div>
+
+  <div class="overlay hidden" id="groupModal"><form class="modal-card" id="groupForm"><button type="button" class="modal-close" id="closeGroup">×</button><div class="modal-brand">+</div><h2>Criar grupo</h2><p>Dê um nome ao grupo e escolha quem vai participar.</p><label for="groupName">Nome do grupo</label><input id="groupName" maxlength="40" placeholder="Ex.: Projeto novo" required><label class="members-label">Adicionar pessoas</label><div id="memberChoices" class="member-choices"><p class="muted">Não há outras pessoas online ainda.</p></div><small id="groupError" class="form-error"></small><button type="submit">Criar grupo</button></form></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
